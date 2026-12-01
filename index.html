@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Animation Flash — c502_mv_liq (Ruffle)</title>
+  <!-- Ruffle est chargé depuis le CDN officiel unpkg : aucun fichier Ruffle à héberger sur GitHub -->
+  <script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 16px;
+      background: #11131a;
+      color: #e8eaf0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    h1 {
+      font-size: clamp(1rem, 2.6vw, 1.35rem);
+      margin: 0;
+      font-weight: 600;
+      text-align: center;
+    }
+    h1 code { font-size: .9em; color: #8ab4ff; }
+    /* Scène aux dimensions natives du SWF : 550 x 400 px (lu dans l'en-tête du fichier) */
+    #stage {
+      width: min(100%, 550px);
+      aspect-ratio: 550 / 400;
+      background: #000;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 10px 32px rgba(0, 0, 0, .55);
+    }
+    #stage ruffle-player {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+    }
+    .hint {
+      font-size: .85rem;
+      color: #9aa0ae;
+      text-align: center;
+      max-width: 62ch;
+      margin: 0;
+    }
+    #erreur { display: none; color: #ff8080; font-size: .9rem; margin: 0; }
+  </style>
+</head>
+<body>
+  <h1>🎞️ Animation Flash — <code>c502_mv_liq</code></h1>
+  <div id="stage"></div>
+  <p class="hint">Sur iPad, touchez l'écran une première fois si le son ne démarre pas (restriction Safari).</p>
+  <p id="erreur"></p>
+
+  <script>
+    // Configuration du lecteur Ruffle
+    window.RufflePlayer = window.RufflePlayer || {};
+    window.RufflePlayer.config = {
+      autoplay: "on",           // lecture automatique
+      unmuteOverlay: "hidden",  // pas d'écran « cliquez pour activer le son »
+      scale: "showAll",         // conserve les proportions de l'animation
+      letterbox: "on",
+      backgroundColor: "#000000"
+    };
+
+    window.addEventListener("load", function () {
+      var ruffle = window.RufflePlayer.newest();
+      var player = ruffle.createPlayer();
+      document.getElementById("stage").appendChild(player);
+      player.load("c502_mv_liq.swf").catch(function (err) {
+        var e = document.getElementById("erreur");
+        e.style.display = "block";
+        e.textContent = "Impossible de charger l'animation : " + err;
+      });
+    });
+  </script>
+</body>
+</html>
