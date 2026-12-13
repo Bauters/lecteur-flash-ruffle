@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Animation Flash — c502_mv_liq (Ruffle)</title>
+  <title>Animations Flash — c502_mv_liq (Ruffle)</title>
   <!-- Ruffle est chargé depuis le CDN officiel unpkg : aucun fichier Ruffle à héberger sur GitHub -->
   <script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
   <style>
@@ -22,6 +22,17 @@
       color: #e8eaf0;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
+    nav.menu { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+    nav.menu a {
+      padding: 8px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      background: #232636;
+      color: #cdd3e0;
+      font-size: .9rem;
+      border: 1px solid #333a52;
+    }
+    nav.menu a.active { background: #2f5fd0; border-color: #2f5fd0; color: #fff; }
     h1 {
       font-size: clamp(1rem, 2.6vw, 1.35rem);
       margin: 0;
@@ -54,6 +65,10 @@
   </style>
 </head>
 <body>
+  <nav class="menu">
+    <a href="index.html" class="active">🎞️ c502_mv_liq</a>
+    <a href="c501_mv_soli.html">🎞️ c501_mv_soli</a>
+  </nav>
   <h1>🎞️ Animation Flash — <code>c502_mv_liq</code></h1>
   <div id="stage"></div>
   <p class="hint">Sur iPad, touchez l'écran une première fois si le son ne démarre pas (restriction Safari).</p>
