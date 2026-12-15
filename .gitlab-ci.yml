@@ -1,0 +1,18 @@
+# Publication automatique du site sur GitLab Pages (Forge apps.education.fr)
+# Le site statique (index.html, pages du lecteur, .swf) est à la racine du dépôt :
+# convention GitLab Pages -> tout publier depuis un dossier "public".
+stages:
+  - deploy
+
+pages:
+  stage: deploy
+  script:
+    - mkdir .public
+    - cp -r * .public
+    - mv .public public
+  artifacts:
+    paths:
+      - public
+  rules:
+    # ne déployer que sur la branche par défaut (main)
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
